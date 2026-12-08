@@ -1,5 +1,3 @@
-import java.util.*;
-
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -16,16 +14,16 @@ import java.util.*;
  * }
  */
 class Solution {
-    public TreeNode invertTree(TreeNode root) {
-        if(root == null) return root;
+    public TreeNode invertTree(TreeNode node) {
+        if(node == null) return node;
 
-        TreeNode temp = root.left;
-        root.left = root.right;
-        root.right = temp;
+        TreeNode tmp = node.left;
+        node.left = node.right;
+        node.right = tmp;
 
-        invertTree(root.left);
-        invertTree(root.right);
+        invertTree(node.left);
+        invertTree(node.right);
 
-        return root;      
+        return node;
     }
 }
